@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day</title>
+    <link rel="stylesheet" href="./Assets/css/index.css">
+</head>
+<body>
+    <!-- Falling Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeImageModal()">&times;</button>
+            <div class="modal-image-container">
+                <img id="modalImage" src="" alt="Full Size Image" class="modal-image">
+            </div>
+            <div class="modal-controls">
+                <button class="modal-btn" onclick="previousImage()">&larr; Previous</button>
+                <span class="image-counter"><span id="currentImageIndex">1</span> / <span id="totalImages">6</span></span>
+                <button class="modal-btn" onclick="nextImage()">Next &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <h1 class="logo">💕 Valentine's Day</h1>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#surprise">Surprise</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Slider -->
+    <section id="home" class="hero">
+        <div class="hero-background-slider" id="heroBackgroundSlider"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-title">Happy Valentine's Day!</h2>
+            <p class="hero-subtitle">Celebrate the day of love with someone special</p>
+            <button class="btn-primary" onclick="showSurprise()">Click for Surprise ❤️</button>
+        </div>
+        <div class="animated-hearts">
+            <span class="heart">💕</span>
+            <span class="heart">💖</span>
+            <span class="heart">💗</span>
+        </div>
+    </section>
+
+    <!-- Surprise Message Section -->
+    <section id="surprise" class="surprise-section">
+        <div class="surprise-card" id="surpriseCard" style="display: none;">
+            <div class="card-header">
+                <h3>A Special Message For You</h3>
+                <button class="close-btn" onclick="closeSurprise()">✕</button>
+            </div>
+            <div class="card-body">
+                <p>Love is not just a feeling, it's a journey we take together. Every moment spent with you is precious and unforgettable.</p>
+                <div class="love-counter">
+                    <p>Times you made me smile today: <span id="smileCount">0</span></p>
+                    <button class="btn-small" onclick="incrementSmiles()">Click when I made you smile! 😊</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <h2>Memory Gallery</h2>
+        <div class="gallery-grid">
+            <!-- Photo 1 -->
+            <div class="gallery-item">
+                <div class="gallery-card" onclick="openImageModal(0)">
+                    <div class="photo-container">
+                        <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&h=400&fit=crop" alt="Couple Together" class="gallery-photo">
+                        <div class="photo-overlay">
+                            <span class="emoji-overlay">💑</span>
+                        </div>
+                    </div>
+                    <p class="photo-caption">Together</p>
+                </div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="gallery-item">
+                <div class="gallery-card" onclick="openImageModal(1)">
+                    <div class="photo-container">
+                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=400&fit=crop" alt="Beautiful Moment" class="gallery-photo">
+                        <div class="photo-overlay">
+                            <span class="emoji-overlay">🌹</span>
+                        </div>
+                    </div>
+                    <p class="photo-caption">Beautiful</p>
+                </div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="gallery-item">
+                <div class="gallery-card" onclick="openImageModal(2)">
+                    <div class="photo-container">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=400&fit=crop" alt="Special Love" class="gallery-photo">
+                        <div class="photo-overlay">
+                            <span class="emoji-overlay">💍</span>
+                        </div>
+                    </div>
+                    <p class="photo-caption">Special</p>
+                </div>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="gallery-item">
+                <div class="gallery-card" onclick="openImageModal(3)">
+                    <div class="photo-container">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=400&fit=crop" alt="Celebration" class="gallery-photo">
+                        <div class="photo-overlay">
+                            <span class="emoji-overlay">🎉</span>
+                        </div>
+                    </div>
+                    <p class="photo-caption">Celebrate</p>
+                </div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div class="gallery-item">
+                <div class="gallery-card" onclick="openImageModal(4)">
+                    <div class="photo-container">
+                        <img src="https://images.unsplash.com/photo-1535083783855-76ae62b2914e?w=400&h=400&fit=crop" alt="Sweet Moments" class="gallery-photo">
+                        <div class="photo-overlay">
+                            <span class="emoji-overlay">🎂</span>
+                        </div>
+                    </div>
+                    <p class="photo-caption">Sweet</p>
+                </div>
+            </div>
+
+            <!-- Photo 6 -->
+            <div class="gallery-item">
+                <div class="gallery-card" onclick="openImageModal(5)">
+                    <div class="photo-container">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop" alt="Magical Moments" class="gallery-photo">
+                        <div class="photo-overlay">
+                            <span class="emoji-overlay">✨</span>
+                        </div>
+                    </div>
+                    <p class="photo-caption">Magic</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Love Message -->
+    <section class="love-message-section">
+        <div class="love-message">
+            <h2>Write Your Love Message</h2>
+            <textarea id="messageInput" placeholder="Write something special..."></textarea>
+            <button class="btn-primary" onclick="saveMessage()">Save Message 💌</button>
+            <div id="messageDisplay" class="message-display"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Valentine's Day Celebration | Made with ❤️ | <a href="./admin.html" class="admin-link">dev</a></p>
+    </footer>
+
+    <script src="./Assets/Js/index.js"></script>
+</body>
+</html>

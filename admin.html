@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Dashboard - Valentine's Messages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff1744;
+            --secondary-color: #ff5252;
+            --dark-bg: #1a1a1a;
+            --dark-secondary: #2d2d2d;
+            --dark-tertiary: #3d3d3d;
+            --text-light: #e0e0e0;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Login Section */
+        .login-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-section.active {
+            display: flex;
+        }
+
+        .login-card {
+            background: var(--dark-tertiary);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary-color);
+            width: 100%;
+            max-width: 400px;
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .login-subtitle {
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0.7;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--dark-secondary);
+            border: 1px solid var(--primary-color);
+            color: var(--text-light);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 23, 68, 0.3);
+            border-color: var(--secondary-color);
+        }
+
+        .error-message {
+            color: #ff5252;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 23, 68, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-hint {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: center;
+            opacity: 0.7;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 23, 68, 0.2);
+        }
+
+        .login-hint strong {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--primary-color);
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        header > div {
+            flex: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--dark-tertiary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 23, 68, 0.3);
+        }
+
+        button.secondary {
+            background: var(--dark-tertiary);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        button.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .logout-btn {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 23, 68, 0.2);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+            transform: translateX(-5px);
+        }
+
+        .messages-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .message-card {
+            background: var(--dark-tertiary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 23, 68, 0.2);
+            border-left-color: var(--secondary-color);
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            word-wrap: break-word;
+            padding: 1rem;
+            background: rgba(255, 23, 68, 0.1);
+            border-radius: 5px;
+        }
+
+        .message-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .message-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .message-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 23, 68, 0.2);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .delete-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+            opacity: 0.6;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .copy-btn {
+            padding: 0.4rem 0.8rem;
+            background: rgba(255, 23, 68, 0.1);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .filter-input {
+            padding: 0.8rem 1rem;
+            background: var(--dark-secondary);
+            border: 1px solid var(--primary-color);
+            color: var(--text-light);
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 250px;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 23, 68, 0.3);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .filter-input {
+                width: 100%;
+            }
+
+            .message-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logout-btn {
+                margin-left: 0;
+            }
+
+            .login-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="login-section active">
+        <div class="login-card">
+            <h1 class="login-title">🔐 Admin Login</h1>
+            <p class="login-subtitle">Developer Dashboard Access</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="Enter username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div id="errorMessage" class="error-message"></div>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <p class="login-hint">
+                💡 Default: Username: <strong>admin</strong> | Password: <strong>password123</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="dashboard-section">
+        <div class="container">
+            <header>
+                <a href="./index.html" class="back-link">← Back to Website</a>
+                <div>
+                    <h1>💌 Developer Dashboard</h1>
+                    <p class="subtitle">View all user messages saved on this browser</p>
+                </div>
+                <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+            </header>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Messages</div>
+                    <div class="stat-value" id="totalMessages">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Last Message</div>
+                    <div class="stat-value" id="lastMessageDate">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Storage Used</div>
+                    <div class="stat-value" id="storageUsed">0 B</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <input 
+                    type="text" 
+                    class="filter-input" 
+                    id="filterInput" 
+                    placeholder="Search messages..."
+                >
+                <button onclick="exportMessages()">📥 Export as JSON</button>
+                <button class="secondary" onclick="location.reload()">🔄 Refresh</button>
+                <button class="secondary" onclick="clearAllMessages()" style="background: rgba(255, 23, 68, 0.2); color: var(--primary-color);">
+                    🗑️ Clear All
+                </button>
+            </div>
+
+            <div id="messagesContainer" class="messages-container">
+                <div class="empty-state">
+                    <p>📭 No messages saved yet</p>
+                    <p>Messages will appear here as users save them</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== AUTHENTICATION ======
+        const CREDENTIALS = {
+            username: 'admin',
+            password: 'password123'
+        };
+
+        // Check if user is logged in on page load
+        window.addEventListener('load', () => {
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn') === 'true';
+            if (isLoggedIn) {
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        });
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            // Clear previous error
+            errorMessage.textContent = '';
+            errorMessage.classList.remove('show');
+
+            // Validate credentials
+            if (username === CREDENTIALS.username && password === CREDENTIALS.password) {
+                // Store login state in sessionStorage
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                showDashboard();
+            } else {
+                // Show error
+                errorMessage.textContent = '❌ Invalid username or password';
+                errorMessage.classList.add('show');
+                document.getElementById('password').value = '';
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('loginSection').classList.add('active');
+            document.getElementById('dashboardSection').classList.remove('active');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginSection').classList.remove('active');
+            document.getElementById('dashboardSection').classList.add('active');
+            loadMessages();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.removeItem('adminLoggedIn');
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                showLogin();
+            }
+        }
+
+        // ====== MESSAGE MANAGEMENT ======
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('valentineMessages')) || [];
+            const container = document.getElementById('messagesContainer');
+            const filterInput = document.getElementById('filterInput');
+
+            function renderMessages(messagesToShow = messages) {
+                if (messagesToShow.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <p>📭 No messages saved yet</p>
+                            <p>Messages will appear here as users save them</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = messagesToShow.map((msg, index) => `
+                    <div class="message-card">
+                        <div class="message-text">"${escapeHtml(msg.text)}"</div>
+                        <div class="message-meta">
+                            <div class="message-date">
+                                📅 ${msg.date}
+                            </div>
+                            <span class="message-number">#${messages.length - index}</span>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="copy-btn" onclick="copyToClipboard(\`${escapeHtml(msg.text)}\`)">
+                                    📋 Copy
+                                </button>
+                                <button class="delete-btn" onclick="deleteMessage(${messages.indexOf(msg)})">
+                                    🗑️ Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Initial render
+            renderMessages();
+
+            // Filter functionality
+            filterInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filtered = messages.filter(msg => 
+                    msg.text.toLowerCase().includes(searchTerm)
+                );
+                renderMessages(filtered);
+            });
+
+            // Update stats
+            updateStats(messages);
+        }
+
+        function updateStats(messages) {
+            document.getElementById('totalMessages').textContent = messages.length;
+            
+            if (messages.length > 0) {
+                document.getElementById('lastMessageDate').textContent = messages[messages.length - 1].date;
+            }
+
+            // Calculate storage used
+            const jsonString = JSON.stringify(localStorage.getItem('valentineMessages'));
+            const bytes = new Blob([jsonString]).size;
+            const storageUsed = formatBytes(bytes);
+            document.getElementById('storageUsed').textContent = storageUsed;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        function deleteMessage(index) {
+            if (confirm('Are you sure you want to delete this message?')) {
+                const messages = JSON.parse(localStorage.getItem('valentineMessages')) || [];
+                messages.splice(index, 1);
+                localStorage.setItem('valentineMessages', JSON.stringify(messages));
+                loadMessages();
+                alert('✅ Message deleted successfully');
+            }
+        }
+
+        function clearAllMessages() {
+            if (confirm('⚠️ Are you sure you want to delete ALL messages? This cannot be undone!')) {
+                localStorage.removeItem('valentineMessages');
+                loadMessages();
+                alert('✅ All messages cleared');
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Message copied to clipboard!');
+            }).catch(() => {
+                alert('❌ Failed to copy. Please try again.');
+            });
+        }
+
+        function exportMessages() {
+            const messages = JSON.parse(localStorage.getItem('valentineMessages')) || [];
+            if (messages.length === 0) {
+                alert('No messages to export');
+                return;
+            }
+
+            const dataStr = JSON.stringify(messages, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `valentine-messages-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            alert('✅ Messages exported successfully!');
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Refresh messages every 5 seconds to see new messages in real-time
+        setInterval(() => {
+            if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                loadMessages();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
